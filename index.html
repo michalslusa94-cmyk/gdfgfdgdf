@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Collect and trade Angry Birds themed cards — open packs, battle, and build your collection." />
+    <title>Angry birds CARDS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="html_content/redicon.png" type="image/png">
+</head>
+<body>
+    <div id="title_screen">
+        <h1>Welcome to Angry Birds Cards!</h1>
+        <button id="start_button">Start Game</button>
+        <div id="title_left">
+            <img src="html_content/spacered.png" alt="Red Bird" class="title-character">
+        </div>
+        <div id="title_right">
+            <img src="html_content/spaceblues.png" alt="Blue Bird" class="title-character">
+        </div>
+    </div>
+
+    <script>
+        var buttonsoundselect = new Audio('html_content/buttonselect.mp3')
+        var menumusic = document.getElementById('background_music');
+        menumusic.volume = 0.4; // Set volume to 40%
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Title screen transition
+            document.getElementById('start_button').addEventListener('click', function() {
+                document.getElementById('title_screen').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('title_screen').style.display = 'none';
+                    document.getElementById('menu_screen').style.display = 'block';
+                    document.getElementById('main_menu').style.display = 'block';
+                    document.getElementById('background_music').play();
+                }, 1000);
+            });
+
+            // Settings button toggles between settings and main menu
+            document.getElementById('btn-settings').addEventListener('click', function() {
+                var settingsScreen = document.getElementById('settings_screen');
+                var menuScreen = document.getElementById('menu_screen');
+                var mainMenu = document.getElementById('main_menu');
+
+                // Toggle visibility between settings and main menu
+                if (settingsScreen.style.display === 'none' || settingsScreen.style.display === '') {
+                    // Show settings and hide main menu
+                    settingsScreen.style.display = 'block';
+                    menuScreen.style.display = 'none';
+                    mainMenu.style.display = 'none';
+                } else {
+                    // Hide settings and show main menu
+                    settingsScreen.style.display = 'none';
+                    menuScreen.style.display = 'block';
+                    mainMenu.style.display = 'block';
+                }
+            });
+             
+            
+            // Settings button toggles between shop and main menu
+            document.getElementById('btn-shop').addEventListener('click', function() {
+                var shopScreen = document.getElementById('shop_screen');
+                var menuScreen = document.getElementById('menu_screen');
+                var mainMenu = document.getElementById('main_menu');
+
+                // Toggle visibility between settings and main menu
+                if (shopScreen.style.display === 'none' || shopScreen.style.display === '') {
+                    // Show shop and hide main menu
+                    shopScreen.style.display = 'block';
+                    menuScreen.style.display = 'none';
+                    mainMenu.style.display = 'none';
+                } else {
+                    // Hide shop and show main menu
+                    shopScreen.style.display = 'none';
+                    menuScreen.style.display = 'block';
+                    mainMenu.style.display = 'block';
+                }
+            });
+
+            // Collection button
+            document.getElementById('btn-collection').addEventListener('click', function() {
+                document.getElementById('menu_screen').style.display = 'none';
+                document.getElementById('main_menu').style.display = 'none';
+                document.getElementById('collection_screen').style.display = 'block';
+                document.getElementById('currency').style.display = 'none';
+                document.getElementById('bottom-icons').style.display = 'none';
+            });
+
+            // Open Packs button
+            document.getElementById('btn-open').addEventListener('click', function() {
+                document.getElementById('menu_screen').style.display = 'none';
+                document.getElementById('main_menu').style.display = 'none';
+                document.getElementById('open_packs_screen').style.display = 'block';
+                document.getElementById('currency').style.display = 'none';
+                document.getElementById('bottom-icons').style.display = 'none';
+            });
+        });
+    </script>
+
+    <audio id="background_music" src="html_content/menu_music.mp3" loop></audio>
+    
+    <div id="main-wrapper">
+        <header>
+            <div id="menu_screen">
+                <h2>Angry Birds Cards</h2>
+            </div>
+        </header>
+
+        <main id="main_menu">
+            <div class="menu-options">
+                <button class="menu-button" id="btn-collection">Collection</button>
+                <button class="menu-button" id="btn-fight">Fight</button>
+                <button class="menu-button" id="btn-open">Open Packs</button>
+            </div>
+        </main>
+
+        <div id="bottom-icons">
+            <button id="btn-settings" title="Settings">⚙️</button>
+            <button id="btn-shop" title="Shop">🛒</button>
+        </div>
+
+        <div id="currency">
+            <div id="coins">🪙 Coins: 0</div>
+            <div id="gems">💎 Gems: 0</div>
+        </div>
+    </div>
+    </div>
+    <div id="settings_screen" style="display:none;">
+    <h2>Settings</h2>
+    <div id="volumeControl">
+  <label for="volumeSlider">Volume:</label>
+  <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="1">
+  <span id="volumeValue">100%</span>
+   </div>
+     <div id="fastForwardContainer">
+    <label>
+      <button id="fastForwardBtn" class="fast-forward" onclick="toggleFastForward()">Fast Forward: OFF</button>
+      Enable fast forward
+    </label>
+  </div>
+  <div id="account">
+    <div id="accountname">Guest132</div>
+  </div>
+  <div id="logout">
+    <button id="logoutBtn">Logout</button>
+  </div>
+    </div>
+    <div id="shop_screen" style="display:none;">
+    <h2>Shop</h2>
+    </div>
+</body>
+</html>
